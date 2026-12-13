@@ -131,6 +131,36 @@ class LaunchBrowserScriptSpec {
         then(result.output).contains("invalid --geometry");
     }
 
+    @Test
+    void launch_adds_accented_letters_to_the_vnc_keymap(@TempDir final Path scratch) throws Exception {
+        final Path fakeBin = Files.createDirectories(scratch.resolve("bin"));
+        final Path keymap = scratch.resolve("keymap");
+        fakeCommand(fakeBin.resolve("Xvnc"), "exit 0");
+        fakeCommand(fakeBin.resolve("xset"), "exit 0");
+        fakeCommand(fakeBin.resolve("xmodmap"), """
+            if [ "$1" = "-pke" ]; then
+                echo 'keycode  38 = a A a A'
+                echo 'keycode  93 ='
+                echo 'keycode 121 = XF86AudioMute NoSymbol XF86AudioMute'
+            else
+                cat > '%s'
+            fi
+            """.formatted(keymap));
+
+        final ProcessResult result = runScript(scratch, "https://example.com");
+
+        then(result.exitCode).isZero();
+        then(keymap).hasContent("""
+            keycode 93 = agrave Agrave
+            keycode 121 = egrave Egrave
+            """);
+    }
+
+    private void fakeCommand(final Path target, final String body) throws IOException {
+        Files.writeString(target, "#!/bin/sh\n" + body + "\n");
+        target.toFile().setExecutable(true);
+    }
+
     private record ProcessResult(int exitCode, String output) {
     }
 }

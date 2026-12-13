@@ -206,6 +206,27 @@ fi
 CMD+=("$URL")
 
 #
+# Gives accented letters and common symbols a key in the VNC keymap. Xvnc
+# otherwise adds them on first use, too late for the browser, which drops them.
+# Unused keys and multimedia keys are reused.
+#
+map_extra_keys() {
+    local keys=(
+        "agrave Agrave" "egrave Egrave" "eacute Eacute" "igrave Igrave" "ograve Ograve" "ugrave Ugrave"
+        "aacute Aacute" "iacute Iacute" "oacute Oacute" "uacute Uacute" "ccedilla Ccedilla" "ntilde Ntilde"
+        "adiaeresis Adiaeresis" "odiaeresis Odiaeresis" "udiaeresis Udiaeresis" "ssharp" "EuroSign" "sterling"
+        "acircumflex Acircumflex" "ecircumflex Ecircumflex" "icircumflex Icircumflex" "ocircumflex Ocircumflex"
+        "ucircumflex Ucircumflex" "ediaeresis Ediaeresis" "idiaeresis Idiaeresis" "atilde Atilde" "otilde Otilde"
+        "aring Aring" "ae AE" "oslash Oslash" "section" "degree"
+    )
+    local free i
+    free=($(xmodmap -pke | awk '$1 == "keycode" { for (i = 4; i <= NF; i++) if ($i !~ /^(XF86|NoSymbol)/) next; print $2 }'))
+    for ((i = 0; i < ${#keys[@]} && i < ${#free[@]}; i++)); do
+        echo "keycode ${free[$i]} = ${keys[$i]}"
+    done | xmodmap -
+}
+
+#
 # Launching VNC server, saving its PID and waiting to be ready
 #
 VNC_BIN="${SCRIPT_DIR}/../tigervnc-1.16.2.x86_64/usr/bin/Xvnc"
@@ -231,6 +252,7 @@ if [ "$DRY_RUN" != true ]; then
 
     export DISPLAY="$DISPLAY_ARG"
     unset WAYLAND_DISPLAY
+    map_extra_keys || echo "quickquestion: could not extend the VNC keymap" >&2
 fi
 
 #
