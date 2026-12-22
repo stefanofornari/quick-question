@@ -1,3 +1,5 @@
 Manifest-Version: 1.0
 Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
 Created-By: Stefano Fornari
+OpenIDE-Module-Name: QuickQuestion
+OpenIDE-Module-Display-Category: Tools
