@@ -12,6 +12,7 @@
 
 # Package Files #
 *.jar
+!core/src/test/resources/*.jar
 *.war
 *.nar
 *.ear
