@@ -50,3 +50,7 @@ The module bridges Swing and JavaFX using `JFXPanel`:
 - Java 21+
 - Linux x86_64
 - Tiger VNC server binaries (auto-installed by the core module on first run)
+
+## License
+
+GNU General Public License v2.0 or later.

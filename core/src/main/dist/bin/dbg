@@ -1,22 +1,21 @@
 #!/bin/sh
 
-# VncViewerFX
-# ----------
-# Copyright (C) 2026 Stefano Fornari. Licensed under the GNU General Public
-# License, version 2 (see LICENSE).
+# Copyright (C) 2026 QuickQuestion contributors
 #
-# All Rights Reserved.  No use, copying or distribution of this
-# work may be made except in accordance with a valid license
-# agreement from Stefano Fornari.  This notice must be
-# included on all copies, modifications and derivatives of this
-# work.
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
 #
-# STEFANO FORNARI MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE SUITABILITY
-# OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
-# THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-# PURPOSE, OR NON-INFRINGEMENT. STEFANO FORNARI SHALL NOT BE LIABLE FOR ANY
-# DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING, MODIFYING OR DISTRIBUTING
-# THIS SOFTWARE OR ITS DERIVATIVES.
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301,
+# USA.
 
 scriptname=$(basename $0)
 scriptdir=$(cd $(dirname $0) && pwd)

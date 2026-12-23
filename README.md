@@ -150,3 +150,7 @@ benefits from:
 - A **real, up-to-date browser** with full JavaScript, cookie, and security support.
 - **No WebKit/Chromium Embedded Framework version mismatch** — the host's browser is used as-is.
 - **Same behavior as the user's normal browser**, including extensions, saved passwords, and login state.
+
+## License
+
+GNU General Public License v2.0 or later.

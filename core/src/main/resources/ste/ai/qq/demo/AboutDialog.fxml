@@ -39,7 +39,7 @@
         <VBox spacing="4.0" alignment="CENTER">
             <children>
                 <Label text="Copyright (C) 2026 QuickQuestion Contributors" styleClass="about-copyright"/>
-                <Label text="Licensed under the Apache License, Version 2.0" styleClass="about-license"/>
+                <Label text="Licensed under the GNU General Public License v2.0" styleClass="about-license"/>
             </children>
         </VBox>
         <Button text="Close" fx:id="closeButton" styleClass="about-close-button" defaultButton="true"/>

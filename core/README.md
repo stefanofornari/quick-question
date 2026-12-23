@@ -76,3 +76,7 @@ Host JavaFX App
 - Linux x86_64
 - Java 21+
 - Tiger VNC server binaries (bundled and auto-installed on first run)
+
+## License
+
+GNU General Public License v2.0 or later.

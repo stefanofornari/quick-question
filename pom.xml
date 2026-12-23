@@ -6,6 +6,8 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>QuickQuestion</name>
+    <description>QuickQuestion brings modern AI web chat interfaces directly into the NetBeans IDE.</description>
+    <url>https://github.com/stefanofornari/quick-question</url>
 
     <scm>
         <connection>scm:git:https://github.com/stefanofornari/quick-question.git</connection>
@@ -17,13 +19,14 @@
     <developers>
         <developer>
             <name>Stefano Fornari</name>
+            <email>stefano.fornari@gmail.com</email>
         </developer>
     </developers>
 
     <licenses>
         <license>
-            <name>Apache License, Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <name>GNU General Public License v2.0</name>
+            <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -40,7 +43,6 @@
         <junit.jupiter.version>5.11.0</junit.jupiter.version>
         <testfx.version>4.0.18</testfx.version>
         <netbeans.version>RELEASE320</netbeans.version>
-        <gpg.skip>true</gpg.skip>
     </properties>
 
     <modules>
@@ -231,6 +233,9 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-javadoc-plugin</artifactId>
                     <version>3.12.0</version>
+                    <configuration>
+                        <doclint>none</doclint>
+                    </configuration>
                     <executions>
                         <execution>
                             <id>attach-javadocs</id>
@@ -274,5 +279,23 @@
                 </plugin>
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
     </build>
 </project>
