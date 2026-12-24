@@ -4,7 +4,12 @@
 > `id | title | status`, where status is one of `TODO`, `WIP`, `DONE`, `CLOSED`.
 > New stories default to `TODO`; preserve existing statuses.
 
-_No stories yet. Domain sections are added when user stories are generated._
+## netbeans
+
+| id | title | status |
+|---|---|---|
+| netbeans/US-000024 | Access QuickQuestion as an LLM helper inside the NetBeans IDE | DONE |
+| netbeans/US-000025 | Offer Ste's NetBeans update center | WIP |
 
 ### Keywords
 - stories

@@ -33,6 +33,13 @@ VNC, and the viewer is streamed into the NetBeans window.
 
 The window state is persisted by NetBeans (`PERSISTENCE_ALWAYS`).
 
+## Update Center
+
+At startup the module asks whether to add the **Ste Plugin Repository** update
+center (<https://stefanofornari.github.io/nb-ste-plugins/updates.xml>). The
+center and the answer are shared with Ste's other plugins: enable, disable or
+remove it at any time in **Tools → Plugins → Settings**.
+
 ## How It Works
 
 The module bridges Swing and JavaFX using `JFXPanel`:

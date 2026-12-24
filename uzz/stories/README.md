@@ -22,6 +22,7 @@ Demo JavaFX application used to showcase the component and provide simple config
 NetBeans IDE module embedding QuickQuestion via JFXPanel for in-IDE LLM access.
 
 - [US-000024](netbeans/US-000024) — Access QuickQuestion as an LLM helper inside the NetBeans IDE
+- [US-000025](netbeans/US-000025) — Offer Ste's NetBeans update center
 
 ## Scope Reference
 - [Scope Overview](../scope.md)

@@ -40,6 +40,8 @@ while project is distributed under GPL v2 license.
   and licensing information
 - NetBeans pluig-in to use QuickQuestion in the IDE
 - Tiger VNC server auto-installation into the user data directory at startup
+- NetBeans update center for this and other published plugins, enabled with the
+  user's consent (see `netbeans/scope.md`)
 
 ### Out-of-the-box Providers
 | Provider | URL |
