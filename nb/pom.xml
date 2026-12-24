@@ -4,7 +4,7 @@
     <parent>
         <groupId>com.github.stefanofornari</groupId>
         <artifactId>quick-question</artifactId>
-        <version>0.0.3</version>
+        <version>0.0.4-SNAPSHOT</version>
     </parent>
     <artifactId>nb-quick-question</artifactId>
     <name>QuickQuestion - NetBeans Module</name>
