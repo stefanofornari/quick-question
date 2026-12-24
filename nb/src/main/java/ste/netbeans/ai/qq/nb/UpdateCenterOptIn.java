@@ -61,7 +61,7 @@ public final class UpdateCenterOptIn implements Runnable {
     // Shared by all plugins: do not change in one plugin only
     static final String PROVIDER_CODE_NAME = "ste.nb.plugins";
     static final String PROVIDER_DISPLAY_NAME = "Ste Plugin Repository";
-    static final String CATALOG_URL = "https://stefanofornari.github.io/nb-ste-plugins/updates.xml";
+    static final String CATALOG_URL = "https://nb-ste-plugins.stefanofornari.workers.dev/registry";
     static final String PREFERENCES_NODE = "ste/nb/plugins";
     static final String PREF_ACCEPTED = "update_center_accepted";
     static final String PREF_ASKED = "update_center_asked.";
@@ -99,8 +99,10 @@ public final class UpdateCenterOptIn implements Runnable {
     @Override
     public void run() {
         final Preferences preferences = preferences();
+        final UpdateUnitProvider existing = updateCenter();
 
-        if (updateCenter() != null) {
+        if (existing != null) {
+            migrateUrlIfNeeded(existing);
             preferences.putBoolean(PREF_ACCEPTED, true);
             return;
         }
@@ -120,7 +122,7 @@ public final class UpdateCenterOptIn implements Runnable {
         System.setProperty(SESSION_ASKED, plugin);
 
         final boolean accepted = confirm.test(
-            "Add the \"" + PROVIDER_DISPLAY_NAME + "\" update center?\n\n"
+            "Add the " + PROVIDER_DISPLAY_NAME + " update center?\n\n"
             + "It lets NetBeans install and update this and other plugins from\n"
             + CATALOG_URL + "\n\n"
             + "You can enable, disable or remove it at any time in\n"
@@ -141,6 +143,7 @@ public final class UpdateCenterOptIn implements Runnable {
         final UpdateUnitProvider existing = updateCenter();
 
         if (existing != null) {
+            migrateUrlIfNeeded(existing);
             existing.setEnable(enable);
         } else if (enable) {
             register();
@@ -151,6 +154,12 @@ public final class UpdateCenterOptIn implements Runnable {
     }
 
     // --------------------------------------------------------- private methods
+
+    private static void migrateUrlIfNeeded(final UpdateUnitProvider provider) {
+        if (!CATALOG_URL.equals(String.valueOf(provider.getProviderURL()))) {
+            provider.setProviderURL(catalogUrl());
+        }
+    }
 
     private static Preferences preferences() {
         return NbPreferences.root().node(PREFERENCES_NODE);
