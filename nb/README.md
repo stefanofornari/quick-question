@@ -36,9 +36,12 @@ The window state is persisted by NetBeans (`PERSISTENCE_ALWAYS`).
 ## Update Center
 
 At startup the module asks whether to add the **Ste Plugin Repository** update
-center (<https://stefanofornari.github.io/nb-ste-plugins/updates.xml>). The
-center and the answer are shared with Ste's other plugins: enable, disable or
-remove it at any time in **Tools → Plugins → Settings**.
+center (<https://nb-ste-plugins.stefanofornari.workers.dev/updates>) using the
+JavaFX Toolkit for NetBeans opt-in dialog, with the QuickQuestion logo. The
+center is shared with Ste's other plugins: enable, disable or
+remove it at any time in **Tools → Plugins → Settings**. While it is missing the
+question is asked again at the next start; if it is disabled, you are asked
+whether to enable it.
 
 ## How It Works
 

@@ -38,7 +38,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <assertj.version>3.26.3</assertj.version>
         <javafx.version>23.0.2</javafx.version>
-        <javafx-toolkit.version>0.1.0</javafx-toolkit.version>
+        <javafx-toolkit.version>0.1.2-SNAPSHOT</javafx-toolkit.version>
         <atlantafx.version>2.0.1</atlantafx.version>
         <junit.jupiter.version>5.11.0</junit.jupiter.version>
         <testfx.version>4.0.18</testfx.version>

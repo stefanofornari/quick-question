@@ -8,9 +8,10 @@ which this and other published plugins can be installed and updated (US-000025).
 
 ## 🎯 In-Scope Capabilities
 * **Update center** (shared with Ste's other plugins):
-  - [ ] At IDE start, ask whether to add "Ste Plugin Repository"
-  - [ ] Register it only if the user agrees
-  - [ ] Share the center and the answer across plugins
+  - [x] At IDE start, ask whether to add "Ste Plugin Repository"
+  - [x] Register it only if the user agrees
+  - [x] Share the center across plugins (via the JavaFX Toolkit for NetBeans)
+  - [x] Ask again while it is missing; offer to enable it when disabled
 
 ## 🚫 Out-of-Scope / Future Enhancements
 * Publishing QuickQuestion to the catalogue
